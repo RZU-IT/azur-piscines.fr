@@ -10,7 +10,7 @@ Vitrine de pisciniste : construction, rénovation, entretien et galerie de réal
 
 `index.html` présente les prestations. `gallery.html` regroupe les réalisations. Les styles, scripts et médias sont dans `assets/` ; la navigation et le pied de page sont dans `partials/`.
 
-`admin.html` est une démonstration locale : les changements restent dans le navigateur, via `localStorage`. Ce panneau ne constitue pas une administration serveur.
+`admin.html` ouvre une démonstration sans compte ni mot de passe. Les essais restent dans le navigateur, via `localStorage` ; ils ne modifient pas le site publié. Ce panneau ne constitue pas une administration serveur.
 
 ## Lancer en local
 

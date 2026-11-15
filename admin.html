@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Administration galerie - Azur Piscines</title>
+    <title>Démo galerie - Azur Piscines</title>
     <meta name="robots" content="noindex">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/styles/base.css?v=2">
@@ -23,17 +23,13 @@
       <section class="section admin-section admin-page">
         <div class="admin-shell">
           <div class="section-heading">
-            <p class="eyebrow">Acc&egrave;s admin</p>
+            <p class="eyebrow">Espace de démonstration</p>
             <h1>Gestion de la galerie</h1>
-            <p>Cette page sert uniquement &agrave; ajouter, modifier, supprimer et r&eacute;ordonner les produits, services et photos de la galerie.</p>
+            <p>Essayez l’ajout, la modification et le classement des photos. Vos essais restent dans ce navigateur.</p>
           </div>
 
-          <form id="login-form" class="admin-login">
-            <label>Mot de passe
-              <input type="password" name="password" required>
-            </label>
-            <button class="button primary" type="submit">Se connecter</button>
-            <p id="login-error" class="error"></p>
+          <form id="demo-entry" class="admin-login">
+            <button class="button primary" type="submit">Essayer la gestion</button>
           </form>
 
           <div id="admin-panel" class="admin-panel" hidden>
@@ -78,7 +74,7 @@
     <div data-include="partials/footer.html"></div>
 
     <script src="assets/scripts/includes.js"></script>
-    <script src="assets/scripts/app.js?v=6"></script>
+    <script src="assets/scripts/app.js?v=7"></script>
 
   </body>
 </html>

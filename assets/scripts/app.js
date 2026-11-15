@@ -1,4 +1,3 @@
-const DEMO_ACCESS_HASH = "441ba5bd2c8b13aa83235cf06928b1e95a47ef15a7943f7cf5a915b96968a3c3";
 const STORAGE_KEY = "pisciniste-site-content-v6";
 
 const defaults = {
@@ -380,12 +379,6 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-async function sha256(value) {
-  const data = new TextEncoder().encode(String(value));
-  const hash = await crypto.subtle.digest("SHA-256", data);
-  return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
 function setupNavigation() {
   const menuButton = document.querySelector(".menu-button");
   const nav = document.querySelector("#main-nav");
@@ -420,23 +413,16 @@ function setupQuoteForm() {
 }
 
 function setupAdmin() {
-  const loginForm = document.querySelector("#login-form");
+  const demoEntry = document.querySelector("#demo-entry");
   const adminPanel = document.querySelector("#admin-panel");
-  if (!loginForm || !adminPanel) return;
+  if (!demoEntry || !adminPanel) return;
 
-  loginForm.addEventListener("submit", async (event) => {
+  demoEntry.addEventListener("submit", (event) => {
     event.preventDefault();
-    const password = new FormData(loginForm).get("password");
-
-    if (await sha256(password) !== DEMO_ACCESS_HASH) {
-      document.querySelector("#login-error").textContent = "Mot de passe incorrect.";
-      return;
-    }
-
-    document.querySelector("#login-error").textContent = "";
-    loginForm.hidden = true;
+    demoEntry.hidden = true;
     adminPanel.hidden = false;
     renderAdminGallery();
+    adminPanel.querySelector("input[name='title']")?.focus();
   });
 
   document.querySelector("#photo-form").addEventListener("submit", (event) => {
