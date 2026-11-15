@@ -1,0 +1,23 @@
+# Azur Piscines
+
+Vitrine de pisciniste : construction, rénovation, entretien et galerie de réalisations. Réalisation RZU Informatique en HTML, CSS et JavaScript.
+
+[Voir le site](https://rzu-it.github.io/azur-piscines.fr/)
+
+![Univers Azur Piscines](assets/images/hero-water-poster.jpg)
+
+## Pages
+
+`index.html` présente les prestations. `gallery.html` regroupe les réalisations. Les styles, scripts et médias sont dans `assets/` ; la navigation et le pied de page sont dans `partials/`.
+
+`admin.html` est une démonstration locale : les changements restent dans le navigateur, via `localStorage`. Ce panneau ne constitue pas une administration serveur.
+
+## Lancer en local
+
+Depuis la racine du dépôt, avec Python installé :
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Ouvrir <http://127.0.0.1:8000/>. HTTP est nécessaire au chargement des éléments partagés et des modules JavaScript.
