@@ -1,69 +1,45 @@
-html { -webkit-tap-highlight-color: transparent; }
-
-:root {
-  --blue: #075b75;
-  --blue-dark: #053847;
-  --aqua: #18a8c6;
-  --sand: #f4efe6;
-  --paper: #fffdf8;
-  --ink: #16292f;
-  --muted: #5e737a;
-  --line: #dbe7e8;
-  --shadow: 0 18px 45px rgba(6, 44, 54, 0.14);
-  --shadow-strong: 0 24px 60px rgba(6, 44, 54, 0.2);
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --hover-duration: 0.34s;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+*, *::after, *::before { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: var(--nav-height); scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+  font: 1rem/1.55 "Segoe UI", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
-  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; text-underline-offset: .22em; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; min-width: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { color: var(--deep); text-wrap: balance; letter-spacing: -.035em; line-height: 1.15; }
+h1, h2 { font-size: clamp(1.38rem, 1rem + 2.2vw, 2.6rem); }
+h3 { font-size: clamp(1.12rem, 1rem + .65vw, 1.52rem); }
+.section { padding: var(--space) var(--gutter); }
+.section-heading { margin-bottom: var(--gap); }
+.section-heading p { max-width: 52ch; margin-top: .75rem; color: var(--muted); }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 46px;
+  padding: .72em 1.4em;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: .96rem;
+  font-weight: 650;
+  line-height: 1.3;
+  transition: background-color .22s, color .22s, transform .22s;
+}
+.primary { background: var(--blue); color: var(--light); }
+.ghost { border-color: var(--line); background: transparent; color: var(--deep); }
+@media (hover: hover) {
+  .primary:hover { background: var(--deep); transform: translateY(-2px); }
+  .ghost:hover { background: var(--ice); }
 }
 
-a {
-  color: inherit;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes heroDrift {
-  from {
-    transform: scale(1.03);
-  }
-
-  to {
-    transform: scale(1);
-  }
-}
-
-/* Copyright RZU Informatique */
+/* Copyright © 2026 RZU Informatique. */

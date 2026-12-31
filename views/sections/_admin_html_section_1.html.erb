@@ -1,0 +1,51 @@
+<section class="section admin-section admin-page">
+        <div class="admin-shell">
+          <div class="section-heading">
+            <h1><%= RzuEditorial::TEXT[:gestion_de_la_galerie] %></h1>
+            <p><%= RzuEditorial::TEXT[:essayez_lajout_la_modification_et_le_classement_des_photos_v] %></p>
+          </div>
+
+          <form id="demo-entry" class="admin-login">
+            <button class="button primary" type="submit"><%= RzuEditorial::TEXT[:essayer_la_gestion] %></button>
+          </form>
+
+          <div id="admin-panel" class="admin-panel" hidden>
+            <div class="gallery-admin">
+              <div class="admin-title-row">
+                <div>
+                  <h2><%= RzuEditorial::TEXT[:photos_de_la_galerie] %></h2>
+                  <p><%= RzuEditorial::TEXT[:les_premi_egrave_res_photos_de_cette_liste_sont_celles_mises] %></p>
+                </div>
+                <button class="button ghost" id="reset-gallery" type="button"><%= RzuEditorial::TEXT[:r_eacute_initialiser_la_galerie] %></button>
+              </div>
+
+              <div class="admin-workspace">
+                <form id="photo-form" class="photo-form admin-edit-form">
+                  <input type="hidden" name="id">
+                  <label><%= RzuEditorial::TEXT[:titre_du_produit_ou_chantier] %>
+                    <input name="title" required placeholder="<%= RzuEditorial::TEXT[:piscine_familiale_avec_plage_bois] %>">
+                  </label>
+                  <label><%= RzuEditorial::TEXT[:produit_service] %>
+                    <input name="category" required placeholder="<%= RzuEditorial::TEXT[:construction_renovation_entretien] %>">
+                  </label>
+                  <label><%= RzuEditorial::TEXT[:description] %>
+                    <textarea name="description" rows="4" required placeholder="<%= RzuEditorial::TEXT[:courte_description_du_chantier_ou_du_service_realise] %>"></textarea>
+                  </label>
+                  <div class="photo-picker">
+                    <label class="file-button"><%= RzuEditorial::TEXT[:fichier_image] %>
+                      <input type="file" name="image" accept="image/*" aria-describedby="filename" required>
+                    </label>
+                    <span id="filename" aria-live="polite" data-empty="<%= RzuEditorial::TEXT[:fichier_vide] %>" data-keep="<%= RzuEditorial::TEXT[:fichier_actuel] %>"><%= RzuEditorial::TEXT[:fichier_vide] %></span>
+                  </div>
+                  <div class="form-actions">
+                    <button class="button primary" id="photo-submit" type="submit"><%= RzuEditorial::TEXT[:ajouter_la_photo] %></button>
+                    <button class="button ghost" id="cancel-edit" type="button" hidden><%= RzuEditorial::TEXT[:annuler_la_modification] %></button>
+                  </div>
+                </form>
+
+                <div id="admin-gallery" class="admin-gallery"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

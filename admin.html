@@ -2,42 +2,55 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
+    <link rel="stylesheet" href="assets/styles/root.css?v=azur-2">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Démo galerie - Azur Piscines</title>
     <meta name="robots" content="noindex">
-    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/styles/base.css?v=2">
-    <link rel="stylesheet" href="assets/styles/navigation.css">
-    <link rel="stylesheet" href="assets/styles/hero.css">
-    <link rel="stylesheet" href="assets/styles/services.css">
-    <link rel="stylesheet" href="assets/styles/gallery.css">
-    <link rel="stylesheet" href="assets/styles/contact.css">
-    <link rel="stylesheet" href="assets/styles/admin.css">
-    <link rel="stylesheet" href="assets/styles/footer.css">
-    <link rel="stylesheet" href="assets/styles/responsive.css">
-  </head>
+    <link rel="icon" href="assets/images/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/styles/base.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/navigation.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/gallery.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/contact.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/admin.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/footer.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/responsive.css?v=azur-2">
+  <link rel="stylesheet" href="assets/styles/section-entry.css?v=azur-2">
+<script src="assets/scripts/section-entry.js?v=perf1" defer></script>
+</head>
   <body data-page="admin">
-    <div data-include="partials/navbar.html"></div>
+    <header class="site-header">
+  <a class="brand" href="index.html" aria-label="Accueil Azur Piscines">
+    <img class="brand-mark" src="assets/images/favicon.svg?v=2" width="64" height="56" alt="">
+    <strong class="wordmark">Azur <span>Piscines</span></strong>
+  </a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="index.html#services">Services</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="admin-link" href="admin.html">Démo</a>
+  </nav>
+</header>
 
     <main>
       <section class="section admin-section admin-page">
         <div class="admin-shell">
           <div class="section-heading">
-            <p class="eyebrow">Espace de démonstration</p>
-            <h1>Gestion de la galerie</h1>
-            <p>Essayez l’ajout, la modification et le classement des photos. Vos essais restent dans ce navigateur.</p>
+            <h1>Gérer les photos</h1>
+            <p>Ajoutez et classez vos photos. Les changements restent dans ce navigateur.</p>
           </div>
 
           <form id="demo-entry" class="admin-login">
-            <button class="button primary" type="submit">Essayer la gestion</button>
+            <button class="button primary" type="submit">Ouvrir la démo</button>
           </form>
 
           <div id="admin-panel" class="admin-panel" hidden>
             <div class="gallery-admin">
               <div class="admin-title-row">
                 <div>
-                  <h2>Photos de la galerie</h2>
-                  <p>Les premi&egrave;res photos de cette liste sont celles mises en avant sur la page d'accueil.</p>
+                  <h2>Ordre des photos</h2>
+                  <p>Les trois premières photos apparaissent sur l’accueil.</p>
                 </div>
                 <button class="button ghost" id="reset-gallery" type="button">R&eacute;initialiser la galerie</button>
               </div>
@@ -45,21 +58,24 @@
               <div class="admin-workspace">
                 <form id="photo-form" class="photo-form admin-edit-form">
                   <input type="hidden" name="id">
-                  <label>Titre du produit ou chantier
-                    <input name="title" required placeholder="Piscine familiale avec plage bois">
+                  <label>Titre
+                    <input name="title" required placeholder="Piscine avec terrasse en bois">
                   </label>
-                  <label>Produit / service
+                  <label>Type de chantier
                     <input name="category" required placeholder="Construction, rénovation, entretien...">
                   </label>
                   <label>Description
-                    <textarea name="description" rows="4" required placeholder="Courte description du chantier ou du service réalisé"></textarea>
+                    <textarea name="description" rows="4" required placeholder="Décrivez les travaux réalisés"></textarea>
                   </label>
-                  <label>Fichier image
-                    <input type="file" name="image" accept="image/*" required>
-                  </label>
+                  <div class="photo-picker">
+                    <label class="file-button">Choisir une photo
+                      <input type="file" name="image" accept="image/*" aria-describedby="filename" required>
+                    </label>
+                    <span id="filename" aria-live="polite" data-empty="Aucune photo sélectionnée" data-keep="Photo actuelle conservée">Aucune photo sélectionnée</span>
+                  </div>
                   <div class="form-actions">
                     <button class="button primary" id="photo-submit" type="submit">Ajouter la photo</button>
-                    <button class="button ghost" id="cancel-edit" type="button" hidden>Annuler la modification</button>
+                    <button class="button ghost" id="cancel-edit" type="button" hidden>Annuler</button>
                   </div>
                 </form>
 
@@ -71,12 +87,20 @@
       </section>
     </main>
 
-    <div data-include="partials/footer.html"></div>
+    <footer class="site-footer">
+  <p><strong data-field="companyName">Azur Piscines</strong> · Site de démonstration</p>
+  <nav aria-label="Navigation secondaire">
+    <a href="index.html">Accueil</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="admin.html">Démo galerie</a>
+  </nav>
+  <p>© <span data-copyright-year>2026</span> Azur Piscines · Réalisation RZU Informatique</p>
+</footer>
 
-    <script src="assets/scripts/includes.js"></script>
-    <script src="assets/scripts/app.js?v=7"></script>
+    <script src="assets/scripts/app.js?v=8"></script>
 
-  </body>
+  <script src="assets/scripts/copyright-year.js" defer></script>
+</body>
 </html>
 
 <!-- Copyright RZU Informatique -->

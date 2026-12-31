@@ -1,0 +1,54 @@
+<section id="contact" class="section contact-section">
+        <div class="contact-copy">
+          <h2 data-field="contactTitle"><%= RzuEditorial::TEXT[:parlons_de_votre_projet] %></h2>
+          <div class="contact-panel">
+            <div class="contact-card">
+              <ul class="contact-list">
+              <li>
+                <span class="contact-icon" aria-label="<%= RzuEditorial::TEXT[:t_eacute_l_eacute_phone] %>">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.91.32 1.8.6 2.65a2 2 0 0 1-.45 2.11L8 9.74a16 16 0 0 0 6.26 6.26l1.26-1.26a2 2 0 0 1 2.11-.45c.85.28 1.74.48 2.65.6A2 2 0 0 1 22 16.92Z"/></svg>
+                </span>
+                <span class="contact-detail"><a data-field="phone" href="tel:0600000000"><%= RzuEditorial::TEXT[:texte_06_00_00_00_00] %></a></span>
+              </li>
+              <li>
+                <span class="contact-icon" aria-label="<%= RzuEditorial::TEXT[:email] %>">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m22 7-10 6L2 7"/></svg>
+                </span>
+                <span class="contact-detail"><a data-field="email" href="mailto:contact@azur-piscines.fr"><%= RzuEditorial::TEXT[:contact_azur_piscines_fr] %></a></span>
+              </li>
+              <li>
+                <span class="contact-icon" aria-label="<%= RzuEditorial::TEXT[:secteur] %>">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span class="contact-detail"><span data-field="serviceArea"><%= RzuEditorial::TEXT[:votre_ville_et_alentours] %></span></span>
+              </li>
+              <li>
+                <span class="contact-icon" aria-label="<%= RzuEditorial::TEXT[:horaires] %>">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <span class="contact-detail"><span data-field="openingHours"><%= RzuEditorial::TEXT[:lun_ven_8h30_18h] %></span></span>
+              </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <form id="quote-form" class="quote-form">
+          <div class="form-heading">
+            <span><%= RzuEditorial::TEXT[:demande_de_devis] %></span>
+          </div>
+          <label><%= RzuEditorial::TEXT[:nom] %>
+            <input name="name" autocomplete="name" required>
+          </label>
+          <label><%= RzuEditorial::TEXT[:email] %>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label><%= RzuEditorial::TEXT[:t_eacute_l_eacute_phone] %>
+            <input name="phone" autocomplete="tel">
+          </label>
+          <label><%= RzuEditorial::TEXT[:votre_demande] %>
+            <textarea name="message" rows="5" required placeholder="<%= RzuEditorial::TEXT[:construction_renovation_entretien] %>"></textarea>
+          </label>
+          <button class="button primary" type="submit"><%= RzuEditorial::TEXT[:envoyer_la_demande] %></button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </section>

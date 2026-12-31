@@ -1,0 +1,25 @@
+:root {
+  --blue: #00617b;
+  --deep: #07394c;
+  --aqua: #00869e;
+  --ice: #eaf5f6;
+  --paper: #fffefa;
+  --ink: #173545;
+  --muted: #496574;
+  --line: #c9dade;
+  --light: #fff;
+  --error: #9c3428;
+  --ease: cubic-bezier(.22,.68,.26,1);
+  --entry-animation: rzu-entry-rise;
+  --entry-duration: 480ms;
+  --entry-distance: 14px;
+  --entry-stagger: 65ms;
+  --entry-ease: var(--ease);
+  --nav-height: 76px;
+  --gutter: max(clamp(16px,5vw,80px), (100% - 1240px) / 2);
+  --space: clamp(36px,5.5vw,84px);
+  --gap: clamp(16px,2.4vw,36px);
+  --round: 12px;
+}
+
+/* Copyright © 2026 RZU Informatique. */

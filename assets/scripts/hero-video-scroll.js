@@ -1,129 +1,67 @@
-const heroSection = document.querySelector('.hero-scroll-section');
-const heroVideo = document.querySelector('[data-hero-video]');
-
-if (heroSection && heroVideo) {
-  heroVideo.playsInline = true;
-  heroVideo.setAttribute('playsinline', '');
-  heroVideo.setAttribute('webkit-playsinline', '');
-  const hero = heroSection.querySelector('.hero');
-  const mobilePlayback = matchMedia('(max-width: 680px)').matches;
-  const mobileReleaseProgress = 0.7;
+// Be careful when changing this website or this JavaScript file. Retest JavaScript regularly to catch regressions.
+(() => {
+  const film = document.querySelector("[data-hero-video]");
+  if (!film) return;
+  const section = film.closest("section");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const compact = matchMedia("(max-width: 760px), (max-height: 540px), (pointer: coarse)");
   let frame = 0;
-  let targetProgress = 0;
-  let duration = 0;
-  let seekPending = false;
-  let renderedProgress = -1;
-  let ready = false;
-  let mobileStarted = false;
+  let nearby = !('IntersectionObserver' in window);
+  let scrubbing = false;
 
-  const setMobileScrollLocked = (locked) => {
-    if (!mobilePlayback) return;
-    document.documentElement.classList.toggle('hero-mobile-locked', locked);
-    document.body.classList.toggle('hero-mobile-locked', locked);
-  };
-
-  const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
-
-  const paintProgress = (progress) => {
-    targetProgress = clamp(progress, 0, 1);
-    if (Math.abs(targetProgress - renderedProgress) <= 0.0005) return;
-    renderedProgress = targetProgress;
-    heroSection.style.setProperty('--hero-progress', targetProgress.toFixed(4));
-  };
-
-  const seekVideo = () => {
-    if (!duration || seekPending || mobilePlayback) return;
-    const targetTime = clamp(targetProgress * duration, 0, Math.max(0, duration - 0.025));
-    if (Math.abs(heroVideo.currentTime - targetTime) < 0.025) return;
-
-    seekPending = true;
-    try {
-      heroVideo.currentTime = targetTime;
-    } catch (error) {
-      seekPending = false;
-    }
-  };
-
-  const render = () => {
+  // Only seek once per paint, and let the decoder finish the previous seek first.
+  function sync() {
     frame = 0;
-    if (mobilePlayback) return;
-    const stickyTop = parseFloat(getComputedStyle(hero).top) || 0;
-    const range = Math.max(heroSection.offsetHeight - hero.offsetHeight - stickyTop, 1);
-    paintProgress(-heroSection.getBoundingClientRect().top / range);
-    seekVideo();
-  };
-
-  const requestRender = () => {
-    if (!frame) frame = requestAnimationFrame(render);
-  };
-
-  const syncMobilePlayback = () => {
-    if (!mobilePlayback || !duration) return;
-    const progress = heroVideo.currentTime / duration;
-    paintProgress(progress);
-    if (progress >= mobileReleaseProgress) setMobileScrollLocked(false);
-    if (!heroVideo.paused && !heroVideo.ended) requestAnimationFrame(syncMobilePlayback);
-  };
-
-  const startMobilePlayback = async () => {
-    if (!mobilePlayback || mobileStarted || !duration) return;
-    mobileStarted = true;
-    heroVideo.currentTime = 0;
-    paintProgress(0);
-    heroSection.classList.add('is-playing');
-    setMobileScrollLocked(true);
-
-    try {
-      await heroVideo.play();
-      requestAnimationFrame(syncMobilePlayback);
-    } catch (error) {
-      heroSection.classList.remove('is-playing');
-      setMobileScrollLocked(false);
-    }
-  };
-
-  const markReady = () => {
-    duration = Number.isFinite(heroVideo.duration) ? heroVideo.duration : 0;
-    heroSection.classList.add('is-video-ready');
-    heroVideo.loop = false;
-    if (ready) return;
-    ready = true;
-    heroVideo.pause();
-    heroVideo.currentTime = 0;
-    paintProgress(0);
-    startMobilePlayback();
-  };
-
-  if (mobilePlayback) {
-    heroVideo.addEventListener('webkitbeginfullscreen', () => {
-      heroVideo.pause();
-      if (heroVideo.webkitExitFullscreen) heroVideo.webkitExitFullscreen();
-      paintProgress(1);
-      heroSection.classList.add('is-complete');
-      setMobileScrollLocked(false);
-    });
-    heroVideo.addEventListener('ended', () => {
-      paintProgress(1);
-      heroSection.classList.remove('is-playing');
-      heroSection.classList.add('is-complete');
-      setMobileScrollLocked(false);
-    });
-  } else {
-    addEventListener('scroll', requestRender, { passive: true });
-    addEventListener('resize', requestRender);
-    addEventListener('orientationchange', requestRender);
-    if (window.visualViewport) visualViewport.addEventListener('resize', requestRender);
+    if (!scrubbing || film.seeking || !Number.isFinite(film.duration)) return;
+    const distance = section.offsetHeight - film.parentElement.offsetHeight;
+    const top = parseFloat(getComputedStyle(film.parentElement).top);
+    const progress = (top - section.getBoundingClientRect().top) / Math.max(distance, 1);
+    const target = Math.min(1, Math.max(0, progress)) * Math.max(0, film.duration - 0.04);
+    if (Math.abs(film.currentTime - target) > 0.035) film.currentTime = target;
   }
 
-  heroVideo.addEventListener('loadedmetadata', markReady);
-  heroVideo.addEventListener('loadeddata', markReady);
-  heroVideo.addEventListener('seeked', () => {
-    seekPending = false;
-    if (!mobilePlayback) requestRender();
-  });
+  function schedule() {
+    if (scrubbing && !frame) frame = requestAnimationFrame(sync);
+  }
 
-  if (heroVideo.readyState >= 1) markReady();
-  if (!mobilePlayback) requestRender();
-}
+  function mode() {
+    const scrub = !motion.matches && !compact.matches && !film.error;
+    section.classList.toggle("scrub", scrub);
+    const active = nearby && !document.hidden && !motion.matches && !film.error;
+    scrubbing = active && scrub;
+    for (const event of ["scroll", "resize"]) {
+      window.removeEventListener(event, schedule);
+      if (scrubbing) window.addEventListener(event, schedule, { passive: true });
+    }
+    if (!active || scrub) film.pause();
+    if (scrubbing) schedule();
+    else if (active) {
+      film.muted = true;
+      film.play().catch(() => {}); // The poster stays visible when autoplay is unavailable.
+    }
+  }
 
-/* Copyright RZU Informatique */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      mode();
+    }, { rootMargin: '120px' }).observe(section);
+  }
+  document.addEventListener('visibilitychange', mode);
+  motion.addEventListener("change", mode);
+  compact.addEventListener("change", mode);
+  film.addEventListener("loadedmetadata", schedule);
+  film.addEventListener("seeked", schedule);
+  film.addEventListener("error", mode);
+  mode();
+
+  if (!motion.matches && film.animate) {
+    const parts = section.querySelectorAll(".hero-title, .hero-actions");
+    parts.forEach((element, index) => element.animate(
+      [{ transform: "translateY(14px)", opacity: 0.35 }, { transform: "none", opacity: 1 }],
+      { duration: 540, delay: index * 75, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }
+    ));
+  }
+})();
+
+// Copyright © 2026 RZU Informatique.

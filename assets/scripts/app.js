@@ -1,3 +1,4 @@
+// Be careful when changing this website or this JavaScript file. Retest JavaScript regularly to catch regressions.
 const STORAGE_KEY = "pisciniste-site-content-v6";
 
 const defaults = {
@@ -6,13 +7,13 @@ const defaults = {
     tagline: "Artisan pisciniste près de chez vous",
     heroTitle: "Votre piscine, bien construite.",
     heroText: "Construction, rénovation et entretien, de l'étude du terrain jusqu'à la mise en eau.",
-    serviceConstructionTitle: "Construction de piscine",
+    serviceConstructionTitle: "Construction",
     serviceConstructionText: "Étude du terrain, choix des équipements, terrassement, structure, filtration et finitions.",
     serviceRenovationTitle: "Rénovation",
     serviceRenovationText: "Remplacement de liner, reprise des margelles, modernisation de la filtration et amélioration du confort.",
-    serviceEntretienTitle: "Entretien et dépannage",
+    serviceEntretienTitle: "Entretien",
     serviceEntretienText: "Mise en route, hivernage, analyse de l'eau, nettoyage, réglages et suivi technique.",
-    contactTitle: "Parlons de votre projet",
+    contactTitle: "Votre projet",
     phone: "06 00 00 00 00",
     email: "contact@azur-piscines.fr",
     serviceArea: "Votre ville et alentours",
@@ -21,70 +22,70 @@ const defaults = {
   photos: [
     {
       id: "structure-bassin",
-      title: "Structure de bassin en cours de construction",
+      title: "Structure du bassin",
       category: "Construction neuve",
-      description: "Préparation du bassin, contrôle des niveaux et réservation des éléments techniques avant les finitions.",
+      description: "Avant la pose du revêtement, nous vérifions les niveaux et les passages de tuyaux.",
       src: "assets/images/chantier-structure-bassin.png"
     },
     {
       id: "construction",
-      title: "Piscine familiale avec plage bois",
+      title: "Terrasse en bois",
       category: "Construction",
-      description: "Bassin rectangulaire pensé pour un usage familial, avec accès confortable et terrasse bois.",
+      description: "Une plage en bois longe le bassin et relie la piscine au jardin.",
       src: "assets/images/catalogue-construction.png"
     },
     {
       id: "renovation",
-      title: "Rénovation complète et nouveau liner",
+      title: "Rénovation du bassin",
       category: "Rénovation",
-      description: "Remise à neuf du bassin, reprise des abords et modernisation de l'étanchéité.",
+      description: "Nous avons remplacé le liner et repris les abords de la piscine.",
       src: "assets/images/catalogue-renovation.png"
     },
     {
       id: "liner",
-      title: "Remplacement de liner et reprise des finitions",
+      title: "Pose du liner",
       category: "Rénovation",
       description: "Pose d'un liner neuf avec contrôle des angles, de la ligne d'eau et des pièces à sceller.",
       src: "assets/images/renovation-liner.png"
     },
     {
       id: "local-technique",
-      title: "Local technique avec filtration et traitement",
+      title: "Local technique",
       category: "Équipements",
       description: "Installation propre de la pompe, du filtre, des vannes et du traitement pour simplifier l'entretien.",
       src: "assets/images/local-technique-filtration.png"
     },
     {
       id: "volet-securite",
-      title: "Volet automatique et mise en sécurité",
+      title: "Volet automatique",
       category: "Sécurité",
       description: "Ajout d'un volet automatique pour protéger le bassin, limiter les pertes de chaleur et sécuriser l'accès.",
       src: "assets/images/volet-securite.png"
     },
     {
       id: "mini-piscine",
-      title: "Mini-piscine pour petit jardin",
+      title: "Mini-piscine",
       category: "Construction compacte",
       description: "Solution compacte pour profiter d'un vrai bassin dans un espace extérieur réduit.",
       src: "assets/images/mini-piscine.png"
     },
     {
       id: "entretien",
-      title: "Remise en service et eau cristalline",
+      title: "Remise en service",
       category: "Entretien",
       description: "Nettoyage, contrôle de l'eau et vérification des équipements pour retrouver une piscine prête à l'usage.",
       src: "assets/images/catalogue-entretien.png"
     },
     {
       id: "mise-en-route",
-      title: "Entretien saisonnier et mise en route",
+      title: "Entretien de printemps",
       category: "Entretien",
       description: "Intervention de printemps avec contrôle du traitement, de la filtration et de la propreté du bassin.",
       src: "assets/images/entretien-mise-en-route.png"
     },
     {
       id: "pompe-a-chaleur",
-      title: "Installation d'une pompe a chaleur piscine",
+      title: "Pompe à chaleur",
       category: "Confort et chauffage",
       description: "Raccordement d'un équipement de chauffage pour prolonger la saison de baignade.",
       src: "assets/images/pompe-a-chaleur.png"
@@ -99,14 +100,13 @@ function cloneDefaults() {
 }
 
 function loadState() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (!saved) return cloneDefaults();
-
   try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return cloneDefaults();
     const parsed = JSON.parse(saved);
     return {
       content: { ...defaults.content, ...parsed.content },
-      photos: normalizePhotos(Array.isArray(parsed.photos) && parsed.photos.length ? parsed.photos : defaults.photos)
+      photos: normalizePhotos(Array.isArray(parsed.photos) ? parsed.photos : defaults.photos)
     };
   } catch {
     return cloneDefaults();
@@ -131,7 +131,7 @@ function applyContent() {
 
     if (key === "heroTitle" && node.classList.contains("hero-title")) {
       const parts = value.split(",");
-      node.querySelector(".hero-title-top").textContent = parts.shift().trim();
+      node.querySelector(".hero-title-top").textContent = parts.shift().trim() + ",";
       node.querySelector(".hero-title-bottom").textContent = parts.join(",").trim().replace(/[.]$/, "") || "bien construite";
       node.setAttribute("aria-label", value);
       return;
@@ -153,9 +153,9 @@ function galleryCard(photo) {
   const card = document.createElement("article");
   card.className = "gallery-card";
   card.innerHTML = `
-    <img src="${photo.src}" alt="${escapeHtml(photo.title)}">
+    <img src="${escapeHtml(photo.src)}" loading="lazy" alt="${escapeHtml(photo.title)}">
       <div>
-        <h3>${escapeHtml(photo.title)}</h3>
+        <h2>${escapeHtml(photo.title)}</h2>
         <p>${escapeHtml(photo.category)}</p>
         ${photo.description ? `<p class="gallery-description">${escapeHtml(photo.description)}</p>` : ""}
       </div>
@@ -184,6 +184,7 @@ function setupMobileGalleryToggle() {
     const shouldLimit = mobileQuery.matches && cards.length > 3;
 
     toggle.hidden = !shouldLimit;
+    toggle.setAttribute("aria-expanded", String(expanded));
     toggle.textContent = expanded ? "Voir moins" : "Voir plus";
 
     cards.forEach((card, index) => {
@@ -194,7 +195,7 @@ function setupMobileGalleryToggle() {
   toggle.addEventListener("click", () => {
     expanded = !expanded;
     sync();
-    if (!expanded) gallery.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!expanded) gallery.scrollIntoView({ block: "start" });
   });
 
   mobileQuery.addEventListener("change", () => {
@@ -205,6 +206,27 @@ function setupMobileGalleryToggle() {
   sync();
 }
 
+// Leave page scrolling, pinch zoom and button taps to the browser.
+function bindSwipe(carousel, advance) {
+  let start = null;
+  const passive = { passive: true };
+  carousel.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, passive);
+  carousel.addEventListener("touchcancel", () => { start = null; }, passive);
+  carousel.addEventListener("touchend", event => {
+    const origin = start;
+    start = null;
+    if (!origin || event.touches.length) return;
+    const finger = event.changedTouches[0];
+    const dx = finger.clientX - origin.clientX;
+    const dy = finger.clientY - origin.clientY;
+    if (Math.abs(dx) < 36 || Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+    carousel.classList.add("has-swiped");
+    advance(dx < 0 ? 1 : -1);
+  }, passive);
+}
+
 function renderFeaturedCarousel(photos) {
   const track = document.querySelector("#featured-carousel");
   const dots = document.querySelector("#featured-carousel-dots");
@@ -212,6 +234,12 @@ function renderFeaturedCarousel(photos) {
 
   let activeIndex = 0;
   const featuredPhotos = photos.slice(0, 3);
+  const carousel = track.closest(".carousel");
+  const controls = carousel.querySelectorAll(".carousel-control");
+  carousel.closest("section").hidden = !featuredPhotos.length;
+  if (!featuredPhotos.length) return;
+  controls.forEach(button => { button.hidden = featuredPhotos.length === 1; });
+  dots.hidden = featuredPhotos.length === 1;
 
   track.innerHTML = "";
   dots.innerHTML = "";
@@ -221,7 +249,7 @@ function renderFeaturedCarousel(photos) {
     slide.className = "carousel-slide";
     slide.setAttribute("aria-hidden", index === 0 ? "false" : "true");
     slide.innerHTML = `
-      <img src="${photo.src}" alt="${escapeHtml(photo.title)}">
+      <img src="${escapeHtml(photo.src)}" loading="lazy" alt="${escapeHtml(photo.title)}">
       <div class="carousel-caption">
         <h3>${escapeHtml(photo.title)}</h3>
         ${photo.description ? `<span>${escapeHtml(photo.description)}</span>` : ""}
@@ -247,12 +275,21 @@ function renderFeaturedCarousel(photos) {
       slide.setAttribute("aria-hidden", slideIndex === activeIndex ? "false" : "true");
     });
     dotButtons.forEach((dot, dotIndex) => {
-      dot.classList.toggle("is-active", dotIndex === activeIndex);
+      dot.setAttribute("aria-current", String(dotIndex === activeIndex));
     });
   }
 
   document.querySelector("[data-carousel-prev]")?.addEventListener("click", () => showSlide(activeIndex - 1));
   document.querySelector("[data-carousel-next]")?.addEventListener("click", () => showSlide(activeIndex + 1));
+  if (slides.length > 1) {
+    bindSwipe(carousel, direction => showSlide(activeIndex + direction));
+    carousel.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      showSlide(activeIndex + (event.key === "ArrowLeft" ? -1 : 1));
+      if (dots.contains(event.target)) dotButtons[activeIndex].focus({ preventScroll: true });
+    });
+  }
   showSlide(0);
 }
 
@@ -265,17 +302,17 @@ function renderAdminGallery() {
     const item = document.createElement("article");
     item.className = "gallery-card admin-gallery-card";
     item.innerHTML = `
-      <img src="${photo.src}" alt="${escapeHtml(photo.title)}">
+      <img src="${escapeHtml(photo.src)}" loading="lazy" alt="${escapeHtml(photo.title)}">
       <div class="admin-card-body">
         <p class="admin-card-index">Position ${index + 1}${index < 3 ? " - Accueil" : ""}</p>
         <h3>${escapeHtml(photo.title)}</h3>
         <p>${escapeHtml(photo.category)}</p>
         ${photo.description ? `<p>${escapeHtml(photo.description)}</p>` : ""}
         <div class="photo-order-actions">
-          <button type="button" title="Avancer dans la galerie" data-move="up" data-id="${photo.id}" ${index === 0 ? "disabled" : ""}>&larr;</button>
-          <button type="button" title="Reculer dans la galerie" data-move="down" data-id="${photo.id}" ${index === state.photos.length - 1 ? "disabled" : ""}>&rarr;</button>
-          <button type="button" data-edit="${photo.id}">Modifier</button>
-          <button class="danger-button" type="button" data-delete="${photo.id}">Supprimer</button>
+          <button type="button" title="Avancer dans la galerie" data-move="up" data-id="${escapeHtml(photo.id)}" ${index === 0 ? "disabled" : ""}>&larr;</button>
+          <button type="button" title="Reculer dans la galerie" data-move="down" data-id="${escapeHtml(photo.id)}" ${index === state.photos.length - 1 ? "disabled" : ""}>&rarr;</button>
+          <button type="button" data-edit="${escapeHtml(photo.id)}">Modifier</button>
+          <button class="danger-button" type="button" data-delete="${escapeHtml(photo.id)}">Supprimer</button>
         </div>
       </div>
     `;
@@ -353,20 +390,23 @@ function editPhoto(id) {
   const form = document.querySelector("#photo-form");
   if (!photo || !form) return;
 
+  form.elements.image.value = "";
   form.elements.id.value = photo.id;
+  updateFileLabel(form);
   form.elements.title.value = photo.title;
   form.elements.category.value = photo.category;
   form.elements.description.value = photo.description || "";
   form.elements.image.required = false;
   document.querySelector("#photo-submit").textContent = "Enregistrer les modifications";
   document.querySelector("#cancel-edit").hidden = false;
-  form.scrollIntoView({ behavior: "smooth", block: "center" });
+  form.scrollIntoView({ block: "start" });
 }
 
 function resetPhotoForm(form) {
   form.reset();
   form.elements.id.value = "";
   form.elements.image.required = true;
+  updateFileLabel(form);
   document.querySelector("#photo-submit").textContent = "Ajouter la photo";
   document.querySelector("#cancel-edit").hidden = true;
 }
@@ -389,10 +429,21 @@ function setupNavigation() {
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 
-  nav.addEventListener("click", () => {
+  function closeMenu() {
     nav.classList.remove("is-open");
     menuButton.setAttribute("aria-expanded", "false");
+  }
+  nav.addEventListener("click", closeMenu);
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".site-header")) closeMenu();
   });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+  matchMedia("(max-width: 760px)").addEventListener("change", closeMenu);
 }
 
 function setupQuoteForm() {
@@ -412,6 +463,12 @@ function setupQuoteForm() {
   });
 }
 
+function updateFileLabel(form) {
+  const name = document.querySelector("#filename");
+  name.textContent = form.elements.image.files[0]?.name ||
+    (form.elements.id.value ? name.dataset.keep : name.dataset.empty);
+}
+
 function setupAdmin() {
   const demoEntry = document.querySelector("#demo-entry");
   const adminPanel = document.querySelector("#admin-panel");
@@ -425,7 +482,9 @@ function setupAdmin() {
     adminPanel.querySelector("input[name='title']")?.focus();
   });
 
-  document.querySelector("#photo-form").addEventListener("submit", (event) => {
+  const form = document.querySelector("#photo-form");
+  form.elements.image.addEventListener("change", () => updateFileLabel(form));
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     addPhoto(event.currentTarget);
   });
@@ -436,6 +495,7 @@ function setupAdmin() {
     const editButton = event.target.closest("[data-edit]");
 
     if (deleteButton) {
+      if (form.elements.id.value === deleteButton.dataset.delete) resetPhotoForm(form);
       state.photos = state.photos.filter((photo) => photo.id !== deleteButton.dataset.delete);
       saveState();
       renderAdminGallery();
@@ -459,6 +519,7 @@ function setupAdmin() {
   document.querySelector("#reset-gallery").addEventListener("click", () => {
     if (!confirm("Réinitialiser uniquement les photos de la galerie ?")) return;
     state.photos = cloneDefaults().photos;
+    resetPhotoForm(form);
     saveState();
     renderAdminGallery();
   });
@@ -474,10 +535,6 @@ function init() {
   setupMobileGalleryToggle();
 }
 
-if (document.querySelector("[data-include]")) {
-  document.addEventListener("includes:ready", init, { once: true });
-} else {
-  init();
-}
+init();
 
-// Copyright RZU Informatique
+// Copyright © 2026 RZU Informatique.

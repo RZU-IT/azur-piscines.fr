@@ -1,3 +1,4 @@
+// Be careful when changing this website or this JavaScript file. Retest JavaScript regularly to catch regressions.
 (async function () {
   const slots = document.querySelectorAll("[data-include]");
 
@@ -14,5 +15,4 @@
 
   document.dispatchEvent(new Event("includes:ready"));
 })();
-
-// Copyright RZU Informatique
+// Copyright © 2026 RZU Informatique.

@@ -1,14 +1,5 @@
-.site-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 28px clamp(18px, 5vw, 64px);
-  color: white;
-  background: var(--blue-dark);
-}
+.site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 18px; padding: 28px var(--gutter); color: var(--light); background: var(--deep); font-size: .9rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.site-footer a { padding-block: 10px; }
 
-.site-footer p {
-  margin: 0;
-}
-
-/* Copyright RZU Informatique */
+/* Copyright © 2026 RZU Informatique. */

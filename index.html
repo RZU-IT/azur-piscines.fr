@@ -2,10 +2,11 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
+    <link rel="stylesheet" href="assets/styles/root.css?v=azur-2">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Azur Piscines - Artisan pisciniste</title>
     <meta name="description" content="Artisan pisciniste pour construction, rénovation et entretien de piscines. Demande de devis et galerie de chantiers.">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://rzu-it.github.io/azur-piscines.fr/">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:type" content="website">
@@ -19,19 +20,33 @@
     <meta name="twitter:title" content="Azur Piscines - Artisan pisciniste">
     <meta name="twitter:description" content="Construction, rénovation et entretien de piscines avec demande de devis et galerie de chantiers.">
     <meta name="twitter:image" content="https://rzu-it.github.io/azur-piscines.fr/assets/images/hero-piscine.png">
-    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/styles/base.css?v=2">
-    <link rel="stylesheet" href="assets/styles/navigation.css">
-    <link rel="stylesheet" href="assets/styles/hero.css?v=15">
-    <link rel="stylesheet" href="assets/styles/services.css?v=5">
-    <link rel="stylesheet" href="assets/styles/gallery.css?v=3">
-    <link rel="stylesheet" href="assets/styles/contact.css?v=3">
-    <link rel="stylesheet" href="assets/styles/admin.css">
-    <link rel="stylesheet" href="assets/styles/footer.css">
-    <link rel="stylesheet" href="assets/styles/responsive.css?v=3">
-  </head>
+    <link rel="icon" href="assets/images/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/styles/base.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/navigation.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/hero.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/services.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/gallery.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/contact.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/footer.css?v=azur-2">
+    <link rel="stylesheet" href="assets/styles/responsive.css?v=azur-2">
+  <link rel="stylesheet" href="assets/styles/section-entry.css?v=azur-2">
+<script src="assets/scripts/section-entry.js?v=perf1" defer></script>
+</head>
   <body data-page="home">
-    <div data-include="partials/navbar.html"></div>
+    <header class="site-header">
+  <a class="brand" href="index.html" aria-label="Accueil Azur Piscines">
+    <img class="brand-mark" src="assets/images/favicon.svg?v=2" width="64" height="56" alt="">
+    <strong class="wordmark">Azur <span>Piscines</span></strong>
+  </a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="index.html#services">Services</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="admin-link" href="admin.html">Démo</a>
+  </nav>
+</header>
 
     <main>
       <section id="accueil" class="hero-scroll-section section">
@@ -40,12 +55,12 @@
           <div class="hero-overlay"></div>
           <div class="hero-content">
             <h1 class="hero-title" data-field="heroTitle" aria-label="Votre piscine, bien construite.">
-              <span class="hero-title-top">Votre piscine</span>
+              <span class="hero-title-top">Votre piscine,</span>
               <span class="hero-title-bottom">bien construite</span>
             </h1>
             <div class="hero-actions">
               <a class="button primary" href="#contact">Demander un devis</a>
-              <a class="button secondary" href="gallery.html">Voir tous les chantiers</a>
+              <a class="button secondary" href="gallery.html">Nos réalisations</a>
             </div>
           </div>
         </div>
@@ -53,19 +68,22 @@
 
       <section id="services" class="section services">
         <div class="section-heading">
-          <h2>Ce que je prends en charge</h2>
+          <h2>Nos services</h2>
         </div>
         <div class="service-grid">
           <article class="service-card">
-            <h3 data-field="serviceConstructionTitle">Construction de piscine</h3>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 23 23 13l13 7-19 10zM4 23v6l13 7 19-10v-6M17 30v6M11 19V9a3 3 0 0 1 6 0M18 16V9a3 3 0 0 1 6 0M11 13h7"/></svg>
+            <h3 data-field="serviceConstructionTitle">Construction</h3>
             <p data-field="serviceConstructionText">&Eacute;tude du terrain, choix des &eacute;quipements, terrassement, structure, filtration et finitions.</p>
           </article>
           <article class="service-card">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 33 20 18a10 10 0 0 1 13-13l-7 7 3 4 7-7a10 10 0 0 1-13 13L9 37Z"/></svg>
             <h3 data-field="serviceRenovationTitle">R&eacute;novation</h3>
             <p data-field="serviceRenovationText">Remplacement de liner, reprise des margelles, modernisation de la filtration et am&eacute;lioration du confort.</p>
           </article>
           <article class="service-card">
-            <h3 data-field="serviceEntretienTitle">Entretien et d&eacute;pannage</h3>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C16 9 10 16 10 22a10 10 0 0 0 20 0c0-6-6-13-10-19ZM15 22q0 5 5 5M3 36q4-3 9 0t9 0t9 0t7 0"/></svg>
+            <h3 data-field="serviceEntretienTitle">Entretien</h3>
             <p data-field="serviceEntretienText">Mise en route, hivernage, analyse de l'eau, nettoyage, r&eacute;glages et suivi technique.</p>
           </article>
         </div>
@@ -75,23 +93,22 @@
         <div class="section-heading section-heading-row">
           <div>
             <h2>Chantiers r&eacute;cents</h2>
-            <p>Construction, r&eacute;novation et remise en service r&eacute;alis&eacute;es sur le secteur.</p>
           </div>
         </div>
-        <div class="carousel" aria-label="Chantiers mis en avant">
+        <div class="carousel" role="region" aria-label="Chantiers mis en avant">
           <button class="carousel-control prev" type="button" data-carousel-prev aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
-          <div id="featured-carousel" class="carousel-track"></div>
+          <div id="featured-carousel" class="carousel-track" aria-live="polite" aria-atomic="true"></div>
           <button class="carousel-control next" type="button" data-carousel-next aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-          <div id="featured-carousel-dots" class="carousel-dots" aria-label="Navigation du carrousel"></div>
+          <div id="featured-carousel-dots" class="carousel-dots" role="group" aria-label="Navigation du carrousel"></div>
         </div>
         <div class="carousel-actions">
-          <a class="button primary" href="gallery.html">Galerie compl&egrave;te</a>
+          <a class="button primary" href="gallery.html">Voir toute la galerie</a>
         </div>
       </section>
 
       <section id="contact" class="section contact-section">
         <div class="contact-copy">
-          <h2 data-field="contactTitle">Parlons de votre projet</h2>
+          <h2 data-field="contactTitle">Votre projet</h2>
           <div class="contact-panel">
             <div class="contact-card">
               <ul class="contact-list">
@@ -145,13 +162,21 @@
       </section>
     </main>
 
-    <div data-include="partials/footer.html"></div>
+    <footer class="site-footer">
+  <p><strong data-field="companyName">Azur Piscines</strong> · Site de démonstration</p>
+  <nav aria-label="Navigation secondaire">
+    <a href="index.html">Accueil</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="admin.html">Démo galerie</a>
+  </nav>
+  <p>© <span data-copyright-year>2026</span> Azur Piscines · Réalisation RZU Informatique</p>
+</footer>
 
-    <script src="assets/scripts/includes.js"></script>
-    <script src="assets/scripts/app.js?v=7"></script>
-    <script src="assets/scripts/hero-video-scroll.js?v=12"></script>
+    <script src="assets/scripts/app.js?v=8"></script>
+    <script src="assets/scripts/hero-video-scroll.js?v=perf1"></script>
 
-  </body>
+  <script src="assets/scripts/copyright-year.js" defer></script>
+</body>
 </html>
 
 <!-- Copyright RZU Informatique -->
