@@ -49,3 +49,5 @@ Le mode `dev-prod` des pages générées reste un aperçu HTTPS ; il ne prétend
 ajouter un backend, Redis ou une authentification. Conserver les protections
 et le parcours d’hébergement propres au site. `run_site.py` reste l’entrée
 locale obligatoire, même lorsque le résultat de la génération est statique.
+
+<!-- Site créé par RZD Informatique — © 2026 -->

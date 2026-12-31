@@ -72,3 +72,5 @@ module RzuEditorial
     seo_8081d96fa441: "Piscine enterrée moderne réalisée par Azur Piscines",
   }.freeze
 end
+
+# Site créé par RZD Informatique — © 2026

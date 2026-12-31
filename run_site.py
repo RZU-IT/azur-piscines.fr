@@ -151,4 +151,4 @@ def main():
 if __name__ == '__main__':
     raise SystemExit(main())
 
-# Copyright (c) Rzu-Informatique. Tous droits réservés.
+# Site créé par RZD Informatique — © 2026

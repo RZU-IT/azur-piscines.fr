@@ -1,4 +1,3 @@
-// Be careful when changing this website or this JavaScript file. Retest JavaScript regularly to catch regressions.
 (() => {
   const film = document.querySelector("[data-hero-video]");
   if (!film) return;
@@ -9,7 +8,6 @@
   let nearby = !('IntersectionObserver' in window);
   let scrubbing = false;
 
-  // Only seek once per paint, and let the decoder finish the previous seek first.
   function sync() {
     frame = 0;
     if (!scrubbing || film.seeking || !Number.isFinite(film.duration)) return;
@@ -37,7 +35,7 @@
     if (scrubbing) schedule();
     else if (active) {
       film.muted = true;
-      film.play().catch(() => {}); // The poster stays visible when autoplay is unavailable.
+      film.play().catch(() => {});
     }
   }
 
@@ -64,4 +62,4 @@
   }
 })();
 
-// Copyright © 2026 RZU Informatique.
+// Site créé par RZD Informatique — © 2026

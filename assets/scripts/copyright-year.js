@@ -17,4 +17,4 @@
   window.setInterval(refresh, 86400000);
 })();
 
-// Copyright (c) RZU Informatique
+// Site créé par RZD Informatique — © 2026

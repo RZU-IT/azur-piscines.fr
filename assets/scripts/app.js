@@ -1,4 +1,3 @@
-// Be careful when changing this website or this JavaScript file. Retest JavaScript regularly to catch regressions.
 const STORAGE_KEY = "pisciniste-site-content-v6";
 
 const defaults = {
@@ -206,7 +205,6 @@ function setupMobileGalleryToggle() {
   sync();
 }
 
-// Leave page scrolling, pinch zoom and button taps to the browser.
 function bindSwipe(carousel, advance) {
   let start = null;
   const passive = { passive: true };
@@ -537,4 +535,4 @@ function init() {
 
 init();
 
-// Copyright © 2026 RZU Informatique.
+// Site créé par RZD Informatique — © 2026

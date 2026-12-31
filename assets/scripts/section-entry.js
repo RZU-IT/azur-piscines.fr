@@ -1,4 +1,3 @@
-// ATTENTION : après toute modification du site ou du contenu de ce fichier JS, avant l'upload final, toujours vérifier que le JavaScript est intact et fonctionne correctement.
 (() => {
   'use strict';
   if (window.RzuEntryMotion) return;
@@ -8,7 +7,6 @@
   let cleanup = () => {};
   let activeRoot = null;
   const script = document.currentScript;
-  // These components already manage their own reveal or scrolling.
   const preserved = [
     '.reveal', '.wow', '.hero-scroll-section', '.orchard-scroll', '.welcome-video',
     '.experience', '.carousel', '.reviews-track', '.page-header', '.dashboard',
@@ -86,7 +84,6 @@
         else if (entry.boundingClientRect.bottom <= 0) show(entry.target, true);
       });
     }, { threshold: 0, rootMargin: '0px 0px -16px 0px' });
-    // IntersectionObserver handles visible items. Check skipped sections only after a jump.
     const scrollEvent = 'onscrollend' in document ? 'scrollend' : 'scroll';
     let scrollTimer;
     const catchUp = () => {
@@ -159,4 +156,4 @@
   else window.addEventListener('load', () => requestAnimationFrame(initialize), { once: true });
 })();
 
-// Copyright (c) Rzu-Informatique. Tous droits reserves.
+// Site créé par RZD Informatique — © 2026

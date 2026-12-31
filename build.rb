@@ -22,3 +22,5 @@ class SiteBuilder
 end
 
 SiteBuilder.new(__dir__).build if $PROGRAM_NAME == __FILE__
+
+# Site créé par RZD Informatique — © 2026

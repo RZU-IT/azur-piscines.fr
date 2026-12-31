@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://rzu-it.github.io/azur-piscines.fr/sitemap.xml
+
+# Site créé par RZD Informatique — © 2026
